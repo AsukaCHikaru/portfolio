@@ -18,9 +18,12 @@ import { BucketListPage } from "../src/pages/list/BucketListPage";
 import { SiteDataStoreProvider } from "../src/components/SiteDataStore";
 import { PostPage } from "../src/pages/blog/PostPage";
 import { ParamContext } from "../src/components/ParamContext";
+import { loadEnv } from "./env";
 
 // Syntax highlighting is skipped in dev unless `--highlight=true` is passed
 process.env.HIGHLIGHT = String(process.argv.includes("--highlight=true"));
+
+const envEntries = await loadEnv();
 
 const writeFile = (
   element: ReactNode,
@@ -432,9 +435,14 @@ export const build = async () => {
       target: "browser",
       minify: process.env.PHASE === "prod",
       sourcemap: process.env.PHASE === "prod" ? "none" : "inline",
+      // Inline the whole object so dynamic lookups (`process.env[key]`) also
+      // resolve in the browser, where `process` doesn't exist
       define: {
-        "process.env.PHASE": JSON.stringify(process.env.PHASE),
-        "process.env.HIGHLIGHT": JSON.stringify(process.env.HIGHLIGHT),
+        "process.env": JSON.stringify({
+          PHASE: process.env.PHASE,
+          HIGHLIGHT: process.env.HIGHLIGHT,
+          ...envEntries,
+        }),
       },
     });
   } catch (error) {
