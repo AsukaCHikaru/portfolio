@@ -1,4 +1,5 @@
-// Loads `env/.env.prod` for the prod phase and `env/.env.beta` for everything else.
+// Loads `env/.env.<PHASE>` (e.g. `env/.env.dev`, `env/.env.prod`), falling
+// back to `dev` when PHASE is unset.
 // Values are written to `process.env` (for SSR) and returned so they can be
 // inlined into the client bundle via `define` in build.tsx.
 const parseEnv = (text: string) => {
@@ -23,8 +24,8 @@ const parseEnv = (text: string) => {
 };
 
 export const loadEnv = async () => {
-  const fileName =
-    process.env.PHASE === "prod" ? "env/.env.prod" : "env/.env.beta";
+  const phase = process.env.PHASE || "dev";
+  const fileName = `env/.env.${phase}`;
   const entries = parseEnv(await Bun.file(fileName).text());
   Object.assign(process.env, entries);
   return entries;
