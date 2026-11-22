@@ -5,6 +5,7 @@ import { formatDate } from "../../utils/dateTimeUtil";
 import { Helmet } from "../../components/Helmet";
 import { FrontPageHeader } from "../../components/SiteHeader";
 import { useSiteData } from "../../components/SiteDataStore";
+import { getEnvVar } from "../../utils/envUtil";
 
 export const FrontPage = () => {
   const siteData = useSiteData({
@@ -120,7 +121,7 @@ const FeaturedReading = ({ featuredReading }: { featuredReading: Post }) => (
       </div>
       {featuredReading.metadata.thumbnail ? (
         <img
-          src={`/public/images/blog/${featuredReading.metadata.thumbnail}`}
+          src={`${getEnvVar("CDN_URL")}/images/blog/${featuredReading.metadata.thumbnail}`}
         />
       ) : null}
     </Link>

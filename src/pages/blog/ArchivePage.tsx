@@ -5,6 +5,7 @@ import { formatDate } from "../../utils/dateTimeUtil";
 import { Helmet } from "../../components/Helmet";
 import { useSiteData } from "../../components/SiteDataStore";
 import { useSearchParams } from "../../hooks/useSearchParams";
+import { getEnvVar } from "../../utils/envUtil";
 
 export const ArchivePage = () => {
   const searchParams = useSearchParams("/blog");
@@ -61,7 +62,7 @@ export const ArchivePage = () => {
                 </div>
                 {post.thumbnail && (
                   <img
-                    src={`/public/images/blog/${post.thumbnail}`}
+                    src={`${getEnvVar("CDN_URL")}/images/blog/${post.thumbnail}`}
                     alt={post.title}
                     className="post-thumbnail"
                   />

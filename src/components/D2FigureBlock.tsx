@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { getEnvVar } from "../utils/envUtil";
 
 export const D2FigureBlock = ({ value }: { value: string }) => {
   const [blockCode, caption] = useMemo(
@@ -17,7 +18,7 @@ export const D2FigureBlock = ({ value }: { value: string }) => {
           <figure>
             <div className="image-graph">
               <img
-                src="/public/images/blog/under-the-hood-diablo-ii-item-generation-pinball-machine.jpg"
+                src={`${getEnvVar("CDN_URL")}/images/blog/under-the-hood-diablo-ii-item-generation-pinball-machine.jpg`}
                 alt=""
                 width={450}
                 height={450}
@@ -31,7 +32,7 @@ export const D2FigureBlock = ({ value }: { value: string }) => {
           <figure>
             <div className="image-graph">
               <img
-                src="/public/images/blog/under-the-hood-diablo-ii-item-generation-pinball-machine-fallback-scheme.jpg"
+                src={`${getEnvVar("CDN_URL")}/images/blog/under-the-hood-diablo-ii-item-generation-pinball-machine-fallback-scheme.jpg`}
                 alt=""
                 width={450}
                 height={450}
@@ -60,7 +61,7 @@ export const D2FigureBlock = ({ value }: { value: string }) => {
         return (
           <figure>
             <HoverableItemImage
-              imageSrc="/public/images/blog/under-the-hood-diablo-ii-item-generation-grimwand.png"
+              imageSrc={`${getEnvVar("CDN_URL")}/images/blog/under-the-hood-diablo-ii-item-generation-grimwand.png`}
               imageSize={{ width: 84, height: 168 }}
               alt=""
               item={{
@@ -203,7 +204,7 @@ export const D2FigureBlock = ({ value }: { value: string }) => {
 const ShakoImage = ({ caption }: { caption: string }) => (
   <figure>
     <HoverableItemImage
-      imageSrc="/public/images/blog/under-the-hood-diablo-ii-item-generation-shako.png"
+      imageSrc={`${getEnvVar("CDN_URL")}/images/blog/under-the-hood-diablo-ii-item-generation-shako.png`}
       imageSize={{ width: 120, height: 120 }}
       alt=""
       item={{
@@ -224,7 +225,7 @@ const CrystalSwordFamilyImages = ({ caption }: { caption: string }) => (
   <figure>
     <div className="item-family-image-container">
       <HoverableItemImage
-        imageSrc="/public/images/blog/under-the-hood-diablo-ii-item-generation-crystal-sword.png"
+        imageSrc={`${getEnvVar("CDN_URL")}/images/blog/under-the-hood-diablo-ii-item-generation-crystal-sword.png`}
         imageSize={{ width: 112, height: 168 }}
         alt=""
         item={{
@@ -242,7 +243,7 @@ const CrystalSwordFamilyImages = ({ caption }: { caption: string }) => (
         }}
       />
       <HoverableItemImage
-        imageSrc="/public/images/blog/under-the-hood-diablo-ii-item-generation-crystal-sword.png"
+        imageSrc={`${getEnvVar("CDN_URL")}/images/blog/under-the-hood-diablo-ii-item-generation-crystal-sword.png`}
         imageSize={{ width: 112, height: 168 }}
         alt=""
         item={{
@@ -262,7 +263,7 @@ const CrystalSwordFamilyImages = ({ caption }: { caption: string }) => (
         }}
       />
       <HoverableItemImage
-        imageSrc="/public/images/blog/under-the-hood-diablo-ii-item-generation-crystal-sword.png"
+        imageSrc={`${getEnvVar("CDN_URL")}/images/blog/under-the-hood-diablo-ii-item-generation-crystal-sword.png`}
         imageSize={{ width: 112, height: 168 }}
         alt=""
         item={{
@@ -290,7 +291,7 @@ const DiademImages = ({ caption }: { caption: string }) => (
   <figure>
     <div className="item-family-image-container">
       <HoverableItemImage
-        imageSrc="/public/images/blog/under-the-hood-diablo-ii-item-generation-diadem.png"
+        imageSrc={`${getEnvVar("CDN_URL")}/images/blog/under-the-hood-diablo-ii-item-generation-diadem.png`}
         imageSize={{ width: 112, height: 112 }}
         alt=""
         item={{
@@ -302,7 +303,7 @@ const DiademImages = ({ caption }: { caption: string }) => (
         }}
       />
       <HoverableItemImage
-        imageSrc="/public/images/blog/under-the-hood-diablo-ii-item-generation-diadem.png"
+        imageSrc={`${getEnvVar("CDN_URL")}/images/blog/under-the-hood-diablo-ii-item-generation-diadem.png`}
         imageSize={{ width: 112, height: 112 }}
         alt=""
         item={{
@@ -331,7 +332,7 @@ const DiademImages = ({ caption }: { caption: string }) => (
         }}
       />
       <HoverableItemImage
-        imageSrc="/public/images/blog/under-the-hood-diablo-ii-item-generation-diadem.png"
+        imageSrc={`${getEnvVar("CDN_URL")}/images/blog/under-the-hood-diablo-ii-item-generation-diadem.png`}
         imageSize={{ width: 112, height: 112 }}
         alt=""
         item={{
@@ -394,7 +395,7 @@ const ChampionMonsters = ({ caption }: { caption: string }) => (
         />
         <div className="champion-monster-img-wrapper">
           <img
-            src="/public/images/blog/under-the-hood-diablo-ii-item-generation-fallen.webp"
+            src={`${getEnvVar("CDN_URL")}/images/blog/under-the-hood-diablo-ii-item-generation-fallen.webp`}
             alt="Champion"
             width={74}
             height={122}
@@ -409,7 +410,7 @@ const ChampionMonsters = ({ caption }: { caption: string }) => (
         />
         <div className="champion-monster-img-wrapper">
           <img
-            src="/public/images/blog/under-the-hood-diablo-ii-item-generation-corpsefire.webp"
+            src={`${getEnvVar("CDN_URL")}/images/blog/under-the-hood-diablo-ii-item-generation-corpsefire.webp`}
             alt="Champion"
             width={54}
             height={118}
@@ -419,7 +420,7 @@ const ChampionMonsters = ({ caption }: { caption: string }) => (
       <div className="champion-monster-img">
         <MonsterCard name="ANDARIEL" modifiers={["Demon"]} quality="unique" />
         <img
-          src="/public/images/blog/under-the-hood-diablo-ii-item-generation-andariel.webp"
+          src={`${getEnvVar("CDN_URL")}/images/blog/under-the-hood-diablo-ii-item-generation-andariel.webp`}
           alt="Champion"
           width={172}
           height={176}
@@ -449,7 +450,7 @@ const QualityCheckGraph = ({ caption }: { caption: string }) => (
   <figure>
     <div className="quality-check-graph">
       <img
-        src="/public/images/blog/under-the-hood-diablo-ii-item-generation-quality-check.png"
+        src={`${getEnvVar("CDN_URL")}/images/blog/under-the-hood-diablo-ii-item-generation-quality-check.png`}
         alt=""
         width={600}
         height={300}
@@ -538,7 +539,7 @@ const SocketNumberChanceTable = ({ caption }: { caption: string }) => (
 const SocketItem = ({ caption }: { caption: string }) => (
   <figure>
     <HoverableItemImage
-      imageSrc="/public/images/blog/under-the-hood-diablo-ii-item-generation-claymore.png"
+      imageSrc={`${getEnvVar("CDN_URL")}/images/blog/under-the-hood-diablo-ii-item-generation-claymore.png`}
       imageSize={{
         width: 56,
         height: 236,
@@ -566,7 +567,7 @@ const SocketItem = ({ caption }: { caption: string }) => (
 const MagicItem = ({ caption }: { caption: string }) => (
   <figure>
     <HoverableItemImage
-      imageSrc="/public/images/blog/under-the-hood-diablo-ii-item-generation-hunters-bow.png"
+      imageSrc={`${getEnvVar("CDN_URL")}/images/blog/under-the-hood-diablo-ii-item-generation-hunters-bow.png`}
       imageSize={{
         width: 112,
         height: 168,

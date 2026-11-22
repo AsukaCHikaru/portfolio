@@ -1,4 +1,5 @@
 import { usePathParams } from "../hooks/usePathParams";
+import { getEnvVar } from "../utils/envUtil";
 import { useSiteData } from "./SiteDataStore";
 
 export const GameCardBlock = () => {
@@ -23,7 +24,9 @@ export const GameCardBlock = () => {
 
   return (
     <div className="post-page-review-game-card_container">
-      <img src={`/public/images/game_thumbnail/${game.id}.webp`} />
+      <img
+        src={`${getEnvVar("CDN_URL")}/images/game_thumbnail/${game.id}.webp`}
+      />
       <div>
         <h5>{game.title}</h5>
         <h6>

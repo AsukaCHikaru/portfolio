@@ -4,6 +4,7 @@ import { Code } from "./CodeBlock";
 import { D2FigureBlock } from "./D2FigureBlock";
 import { FootnoteReference } from "./FootnoteReference";
 import { GameCardBlock } from "./GameCardBlock";
+import { getEnvVar } from "../utils/envUtil";
 
 export const ContentBlock = ({ block }: { block: Block }) => {
   switch (block.type) {
@@ -61,7 +62,7 @@ export const ContentBlock = ({ block }: { block: Block }) => {
         <figure>
           {block.url.endsWith("mp4") ? (
             <video
-              src={`/public/images/blog/${block.url}`}
+              src={`${getEnvVar("CDN_URL")}/images/blog/${block.url}`}
               controls={false}
               autoPlay={true}
               loop={true}
@@ -69,7 +70,10 @@ export const ContentBlock = ({ block }: { block: Block }) => {
               playsInline={true}
             />
           ) : (
-            <img src={`/public/images/blog/${block.url}`} alt={block.altText} />
+            <img
+              src={`${getEnvVar("CDN_URL")}/images/blog/${block.url}`}
+              alt={block.altText}
+            />
           )}
           {block.caption && <figcaption>{block.caption}</figcaption>}
         </figure>
