@@ -429,6 +429,9 @@ export const build = async () => {
       target: "browser",
       minify: process.env.PHASE === "prod",
       sourcemap: process.env.PHASE === "prod" ? "none" : "inline",
+      define: {
+        "process.env.PHASE": JSON.stringify(process.env.PHASE),
+      },
     });
   } catch (error) {
     console.error("Build failed:", error);
