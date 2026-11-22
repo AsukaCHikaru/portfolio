@@ -19,6 +19,9 @@ import { SiteDataStoreProvider } from "../src/components/SiteDataStore";
 import { PostPage } from "../src/pages/blog/PostPage";
 import { ParamContext } from "../src/components/ParamContext";
 
+// Syntax highlighting is skipped in dev unless `--highlight=true` is passed
+process.env.HIGHLIGHT = String(process.argv.includes("--highlight=true"));
+
 const writeFile = (
   element: ReactNode,
   path: string,
@@ -431,6 +434,7 @@ export const build = async () => {
       sourcemap: process.env.PHASE === "prod" ? "none" : "inline",
       define: {
         "process.env.PHASE": JSON.stringify(process.env.PHASE),
+        "process.env.HIGHLIGHT": JSON.stringify(process.env.HIGHLIGHT),
       },
     });
   } catch (error) {

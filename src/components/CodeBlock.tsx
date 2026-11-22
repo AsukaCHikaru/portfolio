@@ -13,6 +13,15 @@ import {
 } from "shiki";
 
 export const Code = ({ block }: { block: CodeBlock }) => {
+  // Skip highlighting in dev to keep rebuilds fast (opt in with --highlight=true)
+  if (process.env.PHASE === "dev" && process.env.HIGHLIGHT !== "true") {
+    return (
+      <pre>
+        <code>{block.body}</code>
+      </pre>
+    );
+  }
+
   const shiki = createHighlighterCoreSync({
     themes: [gruvBoxLightSoft],
     langs: [js, ts, json, tsx, csharp, css],
