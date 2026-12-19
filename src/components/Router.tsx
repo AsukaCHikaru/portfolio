@@ -18,7 +18,9 @@ import type {
   VideoGameIndexData,
   BucketListData,
   AboutData,
+  PhotoData,
 } from "../types";
+import { PhotoPage } from "../pages/photo/PhotoPage";
 
 type SiteDataMap = {
   "/": FrontPageData;
@@ -28,6 +30,7 @@ type SiteDataMap = {
   "/list/music-awards": MusicAwardsData;
   "/list/video-game-index": VideoGameIndexData;
   "/list/bucket-list": BucketListData;
+  "/photo": PhotoData;
   "/about": AboutData;
   "/resume": never;
 };
@@ -49,6 +52,7 @@ const routes = [
   { path: "/list/music-awards", component: <MusicAwardsListPage /> },
   { path: "/list/video-game-index", component: <VideoGameIndexListPage /> },
   { path: "/list/bucket-list", component: <BucketListPage /> },
+  { path: "/photo", component: <PhotoPage /> },
   { path: "/about", component: <AboutPage /> },
   { path: "/resume", component: <ResumePage /> },
 ] as const satisfies readonly {
