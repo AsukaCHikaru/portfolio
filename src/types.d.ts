@@ -121,6 +121,22 @@ export type BucketListData = {
   data: { bucketList: List<BucketList> };
 };
 
+export type PhotoData = {
+  data: {
+    photos: {
+      filename: string;
+      location: string;
+      time: string;
+      camera: string;
+      lens?: string;
+      iso?: string;
+      aperture?: string;
+      focalLength?: string;
+      shutterSpeed?: string;
+    }[];
+  };
+};
+
 export type SiteData =
   | FrontPageData
   | BlogArchiveData
@@ -129,4 +145,5 @@ export type SiteData =
   | ListData
   | MusicAwardsData
   | VideoGameIndexData
-  | BucketListData;
+  | BucketListData
+  | PhotoData;
