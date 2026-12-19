@@ -1994,6 +1994,70 @@ article.list {
   }
 }
 
+.photo-page-header {
+  grid-column: 1 / span 16;
+  margin: 24px 0 48px;
+  font-family: "Noto Serif JP", serif;
+  font-size: 90px;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--dark);
+
+  @media (max-width: 768px) {
+    font-size: 60px;
+    margin: 20px 0 28px;
+  }
+}
+
+.photo-page-content {
+  grid-column: 1 / span 16;
+  display: grid;
+  grid-template-columns: subgrid;
+  > img {
+    grid-column: 2 / span 9;
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    display: block;
+  }
+
+  > .photo-page-side-panel {
+    grid-column: 11 / span 6;
+    font-family: "Gentium Book Plus";
+    color: var(--dark);
+    font-size: 20px;
+    line-height: 1;
+
+    > .photo-page-photo-info {
+      padding: 0 0 20px 0;
+      border-bottom: solid 1px var(--dark-third);
+
+      p {
+        margin: 0 0 8px 0;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+
+        > span.photo-page-photo-info-divider {
+          margin: 0 4px;
+          color: var(--dark-second);
+          font-size: 12px;
+        }
+      }
+    }
+    > .photo-page-note {
+      font-size: 18px;
+      color: var(--dark-second);
+
+      & a {
+        color: var(--light-accent);
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
 .post-page-review-game-card_container {
   display: flex;
   margin: 32px 0;
