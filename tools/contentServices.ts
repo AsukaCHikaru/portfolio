@@ -1,5 +1,5 @@
 import { readdir } from "node:fs/promises";
-import { parsePost } from "./contentUtils";
+import { parsePhotoList, parsePost } from "./contentUtils";
 import type {
   BucketList,
   List,
@@ -15,6 +15,7 @@ const LIST_VIDEO_GAME_INDEX_PATH =
   import.meta.dir + "/../public/contents/list/videoGameIndex.json";
 const LIST_BUCKET_LIST_PATH =
   import.meta.dir + "/../public/contents/list/bucketList.json";
+const PHOTO_PATH = import.meta.dir + "/../public/contents/photo/photo-page.md";
 
 export const getBlogPostList = async () => {
   const files = await readdir(BLOG_FOLDER_PATH);
@@ -43,3 +44,5 @@ export const getList = async () => {
 
   return { musicAwards, videoGameIndex, bucketList };
 };
+
+export const getPhoto = async () => parsePhotoList(PHOTO_PATH);

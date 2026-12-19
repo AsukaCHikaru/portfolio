@@ -3,7 +3,12 @@ import { resolve } from "path";
 import type { ReactNode } from "react";
 import ReactDOMServer from "react-dom/server";
 import { ArchivePage } from "../src/pages/blog/ArchivePage";
-import { getAbout, getBlogPostList, getList } from "./contentServices";
+import {
+  getAbout,
+  getBlogPostList,
+  getList,
+  getPhoto,
+} from "./contentServices";
 import { AboutPage } from "../src/pages/about/AboutPage";
 import { ResumePage } from "../src/pages/resume/ResumePage";
 import { FrontPage } from "../src/pages/frontpage/FrontPage";
@@ -19,6 +24,7 @@ import { SiteDataStoreProvider } from "../src/components/SiteDataStore";
 import { PostPage } from "../src/pages/blog/PostPage";
 import { ParamContext } from "../src/components/ParamContext";
 import { loadEnv } from "./env";
+import { PhotoPage } from "../src/pages/photo/PhotoPage";
 
 // Syntax highlighting is skipped in dev unless `--highlight=true` is passed
 process.env.HIGHLIGHT = String(process.argv.includes("--highlight=true"));
@@ -398,6 +404,23 @@ const buildList = async () => {
   );
 };
 
+const buildPhotoPage = async () => {
+  const photos = await getPhoto();
+
+  writeFile(
+    <SiteDataStoreProvider
+      context={new Map([["/photo", { data: { photos } }]])}
+    >
+      <PhotoPage />
+    </SiteDataStoreProvider>,
+    "/photo",
+    generateMetadata("Photo | Asuka Wang", "photo", "photo"),
+    {
+      data: { photos },
+    },
+  );
+};
+
 const writeFontCss = async () => {
   const file = await Bun.file("./src/fonts.css").text();
   const replaced = file.replace(/\.\.\/public/g, ".");
@@ -416,6 +439,7 @@ export const build = async () => {
   await buildAboutPage();
   await buildResumePage();
   await buildList();
+  await buildPhotoPage();
   await writeFontCss();
   await buildRssFeed();
   await Bun.$`cp -r ./public/fonts ./dist`;

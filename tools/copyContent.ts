@@ -11,6 +11,9 @@ const localBlogImageFolderPath = "./public/images/blog/";
 const sourceAboutPagePath = "./symbolicLinks/about";
 const localAboutPagePath = "./public/contents/about/";
 
+const sourcePhotoPagePath = "./symbolicLinks/photo";
+const localPhotoPagePath = "./public/contents/photo";
+
 const getMarkdownFileList = (blogFolderPath: string) => {
   const markdownFiles = readdirSync(
     resolve(process.cwd(), blogFolderPath),
@@ -61,7 +64,16 @@ const copyAbout = async () => {
   console.log("About page file copied successfully.");
 };
 
+const copyPhoto = async () => {
+  checkSymlinkExist(sourcePhotoPagePath);
+  await $`rm -rf ${localPhotoPagePath}`;
+  await $`mkdir -p ${localPhotoPagePath}`;
+  await $`cp ${sourcePhotoPagePath} ${localPhotoPagePath}/photo-page.md`;
+  console.log("Photo page file copied successfully.");
+};
+
 if (import.meta.main) {
   await copyBlog();
   await copyAbout();
+  await copyPhoto();
 }

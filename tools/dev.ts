@@ -31,6 +31,10 @@ const startHttpServer = async () => {
             const file = Bun.file("./dist/list/index.html");
             return new Response(file);
           }
+          case "/photo": {
+            const file = Bun.file("./dist/photo/index.html");
+            return new Response(file);
+          }
           case "/resume/":
           case "/resume": {
             const resumeFile = Bun.file("./dist/resume/index.html");
