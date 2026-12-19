@@ -2013,12 +2013,17 @@ article.list {
   grid-column: 1 / span 16;
   display: grid;
   grid-template-columns: subgrid;
+
   > img {
     grid-column: 2 / span 9;
     width: 100%;
     min-width: 0;
     height: auto;
     display: block;
+
+    @media (max-width: 768px) {
+      grid-column: 1 / span 16;
+    }
   }
 
   > .photo-page-side-panel {
@@ -2028,27 +2033,53 @@ article.list {
     font-size: 20px;
     line-height: 1;
 
+    @media (max-width: 768px) {
+      margin: 20px 0 0;
+      grid-column: 1 / span 16;
+      font-size: 18px;
+    }
+
     > .photo-page-photo-info {
-      padding: 0 0 20px 0;
+      padding: 0 0 20px;
       border-bottom: solid 1px var(--dark-third);
 
+      @media (max-width: 768px) {
+        padding: 0 0 12px;
+      }
+
       p {
-        margin: 0 0 8px 0;
+        margin: 0 0 8px;
         padding: 0;
         display: flex;
         align-items: center;
         flex-wrap: wrap;
 
+        @media (max-width: 768px) {
+          margin: 0 0 4px;
+        }
+
         > span.photo-page-photo-info-divider {
           margin: 0 4px;
-          color: var(--dark-second);
+          color: var(--dark-third);
           font-size: 12px;
+
+          @media (max-width: 768px) {
+            font-size: 10px;
+          }
         }
       }
     }
     > .photo-page-note {
       font-size: 18px;
       color: var(--dark-second);
+
+      @media (max-width: 768px) {
+        font-size: 16px;
+      }
+
+      > p {
+        margin: 6px 0 0;
+      }
 
       & a {
         color: var(--light-accent);
