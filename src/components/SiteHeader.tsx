@@ -73,6 +73,7 @@ const MobileNavMenuButton = () => {
             <nav>
               <Link to="/blog">blog</Link>
               <Link to="/list">list</Link>
+              <Link to="/photo">photo</Link>
               <Link to="/about">about</Link>
               <a href="/blog/feed.xml" target="_blank">
                 rss
