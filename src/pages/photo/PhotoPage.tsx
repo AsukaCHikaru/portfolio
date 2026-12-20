@@ -1,3 +1,4 @@
+import { Fragment } from "react/jsx-runtime";
 import { Helmet } from "../../components/Helmet";
 import { Layout } from "../../components/Layout";
 import { useSiteData } from "../../components/SiteDataStore";
@@ -40,12 +41,12 @@ export const PhotoPage = () => {
               </p>
               <p>
                 {getShotDetail(lastPhoto).map((item, i) => (
-                  <>
+                  <Fragment key={item}>
                     {i !== 0 ? (
                       <span className="photo-page-photo-info-divider">|</span>
                     ) : null}
                     <span>{item}</span>
-                  </>
+                  </Fragment>
                 ))}
               </p>
             </div>
