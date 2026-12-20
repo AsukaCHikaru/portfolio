@@ -23,13 +23,14 @@ import { BucketListPage } from "../src/pages/list/BucketListPage";
 import { SiteDataStoreProvider } from "../src/components/SiteDataStore";
 import { PostPage } from "../src/pages/blog/PostPage";
 import { ParamContext } from "../src/components/ParamContext";
-import { loadEnv } from "./env";
 import { PhotoPage } from "../src/pages/photo/PhotoPage";
 
 // Syntax highlighting is skipped in dev unless `--highlight=true` is passed
 process.env.HIGHLIGHT = String(process.argv.includes("--highlight=true"));
 
-const envEntries = await loadEnv();
+const CDN_URL = "https://cdn.asukawang.com";
+// Read via `getEnvVar` during SSR; inlined for the client bundle below
+process.env.CDN_URL = CDN_URL;
 
 const writeFile = (
   element: ReactNode,
@@ -465,7 +466,7 @@ export const build = async () => {
         "process.env": JSON.stringify({
           PHASE: process.env.PHASE,
           HIGHLIGHT: process.env.HIGHLIGHT,
-          ...envEntries,
+          CDN_URL,
         }),
       },
     });

@@ -1,7 +1,4 @@
-// Loads `env/.env.<PHASE>` (e.g. `env/.env.dev`, `env/.env.prod`), falling
-// back to `dev` when PHASE is unset.
-// Values are written to `process.env` (for SSR) and returned so they can be
-// inlined into the client bundle via `define` in build.tsx.
+// Parses dotenv-style text (used by tools that read secrets from env/).
 export const parseEnv = (text: string) => {
   const entries: Record<string, string> = {};
   for (const rawLine of text.split("\n")) {
@@ -20,13 +17,5 @@ export const parseEnv = (text: string) => {
       .replace(/^(["'])(.*)\1$/, "$2");
     entries[key] = value;
   }
-  return entries;
-};
-
-export const loadEnv = async () => {
-  const phase = process.env.PHASE || "dev";
-  const fileName = `env/.env.${phase}`;
-  const entries = parseEnv(await Bun.file(fileName).text());
-  Object.assign(process.env, entries);
   return entries;
 };
