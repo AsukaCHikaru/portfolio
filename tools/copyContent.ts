@@ -11,7 +11,7 @@ const localBlogImageFolderPath = "./public/images/blog/";
 const sourceAboutPagePath = "./symbolicLinks/about";
 const localAboutPagePath = "./public/contents/about/";
 
-const sourcePhotoPagePath = "./symbolicLinks/photo";
+const sourcePhotoPagePath = "./symbolicLinks/photoInfo";
 const localPhotoPagePath = "./public/contents/photo";
 
 const getMarkdownFileList = (blogFolderPath: string) => {
