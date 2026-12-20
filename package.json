@@ -10,6 +10,7 @@
     "build": "PHASE=prod bun run tools/build.tsx && bun run tools/optimizeFont.ts",
     "deploy": "bun run build && touch ./dist/.nojekyll",
     "copy:content": "bun run tools/copyContent.ts",
+    "upload:photo": "bun run tools/uploadPhoto.ts",
     "test": "playwright test",
     "test:docker": "bash scripts/test.sh",
     "test:update-snapshots": "bash scripts/test.sh --update-snapshots"

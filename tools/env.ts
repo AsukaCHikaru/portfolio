@@ -2,7 +2,7 @@
 // back to `dev` when PHASE is unset.
 // Values are written to `process.env` (for SSR) and returned so they can be
 // inlined into the client bundle via `define` in build.tsx.
-const parseEnv = (text: string) => {
+export const parseEnv = (text: string) => {
   const entries: Record<string, string> = {};
   for (const rawLine of text.split("\n")) {
     const line = rawLine.trim();
