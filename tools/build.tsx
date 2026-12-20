@@ -415,7 +415,7 @@ const buildPhotoPage = async () => {
       <PhotoPage />
     </SiteDataStoreProvider>,
     "/photo",
-    generateMetadata("Photo | Asuka Wang", "photo", "photo"),
+    generateMetadata("Photo | Asuka Wang", "Asuka Wang's photos", "photo"),
     {
       data: { photos },
     },
