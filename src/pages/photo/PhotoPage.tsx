@@ -31,7 +31,7 @@ export const PhotoPage = () => {
         <h1 className="photo-page-header">Photo</h1>
         <div className="photo-page-content">
           <img
-            src={`${getEnvVar("CDN_URL")}/images/photo/${lastPhoto.filename}`}
+            src={`${getEnvVar("CDN_URL")}/images/photo/${lastPhoto.filename}.webp`}
           />
           <div className="photo-page-side-panel">
             <div className="photo-page-photo-info">
