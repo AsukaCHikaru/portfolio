@@ -1,22 +1,14 @@
 import { resolve } from "path";
 import { getBlogPostList } from "./contentServices";
 
+const DIST = resolve(import.meta.dir, "..", "dist");
+
 const runSubfont = async () => {
   const postList = await getBlogPostList();
-  const cjkPosts = postList.filter(
-    (post) => post.metadata.language !== "en-US",
-  );
-  for (const post of cjkPosts) {
-    const filePath = resolve(
-      import.meta.dir,
-      "..",
-      "dist",
-      "blog",
-      post.metadata.pathname,
-      "index.html",
-    );
-    await Bun.$`subfont ${filePath} -i --root ./dist`;
-  }
+  const cjkPages = postList
+    .filter((post) => post.metadata.language !== "en-US")
+    .map((post) => resolve(DIST, "blog", post.metadata.pathname, "index.html"));
+  await Bun.$`subfontrs ${DIST} ${cjkPages}`;
 };
 
 await runSubfont();
